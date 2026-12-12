@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+:root {
+  --sand: #EDE3D8;
+  --sand-light: #F4EDE4;
+  --mist: #D6E0E5;
+  --acc: #E06B35;
+  --acc-soft: #C07A58;
+  --ink: #2A211B;
+  --dark: #13100E;
+  --surface: #1B1714;
+  --surface-elevated: #231E19;
+  --lt: #F4EFE8;
+  --grey: #8E8277;
+  --hero-dim: #8B7F74;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --wipe-ease: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--dark);
+    color: var(--lt);
+    font-family: 'Inter Tight', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* overflow-x: clip preserves position: sticky for scroll parallax */
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--dark);
+    color: var(--lt);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: rgba(224, 107, 53, 0.34);
+    color: var(--lt);
+  }
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature horizontal wipe animation */
+@keyframes archWipeIn {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.animate-arch-wipe {
+  animation: archWipeIn 0.38s var(--wipe-ease) both;
+}
+
+/* Masked line reveal */
+.reveal-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.reveal-line-inner {
+  display: block;
+  transform: translateY(105%);
+  transition: transform 0.85s var(--ease);
+}
+
+.reveal-in .reveal-line-inner {
+  transform: translateY(0);
+}
+
+.reveal-in .reveal-line:nth-child(2) .reveal-line-inner {
+  transition-delay: 0.07s;
+}
+
+/* Subtle architectural fade up */
+.fade-up-item {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+}
+
+.reveal-in .fade-up-item,
+.fade-up-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-arch-wipe,
+  .reveal-line-inner,
+  .fade-up-item {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
